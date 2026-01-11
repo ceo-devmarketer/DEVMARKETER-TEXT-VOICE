@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVMARKETER TEXT-VOICE</title>
+    <link rel="stylesheet" href="static/css/style.css?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-glob"></div>
+
+    <main class="container">
+        <header class="app-header">
+            <div class="logo">
+                <img src="static/logo.png" alt="DevMarketer Logo" class="brand-logo">
+                <h1>DEVMARKETER TEXT-VOICE</h1>
+            </div>
+            <p class="subtitle">Professional AI Audio Studio with Multi-Language Support</p>
+        </header>
+
+        <div class="card">
+            <div class="input-group">
+                <div class="label-row">
+                    <label for="text-input">Enter Text</label>
+                    <button class="small-btn" onclick="document.getElementById('text-file').click()">Load Text
+                        File</button>
+                    <input type="file" id="text-file" accept=".txt" class="hidden">
+                </div>
+                <textarea id="text-input" placeholder="Type here to speak..."
+                    rows="4">This is Mahedi. I don't just write code; I build experiences. Specializing in modern, responsive web development, I turn the complex into the elegant. Let's join forces and create something extraordinary.</textarea>
+            </div>
+
+            <div class="controls-grid">
+                <div class="control-item">
+                    <label for="voice-select">Voice</label>
+                    <div class="label-row" style="margin-bottom: 4px;">
+                        <span style="font-size: 0.8rem; color: var(--text-secondary);">Select Accents/Language</span>
+                    </div>
+                    <div class="select-wrapper">
+                        <select id="voice-select">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <label for="speed-slider">Speed: <span id="speed-value">1.0</span>x</label>
+                    <input type="range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0">
+                </div>
+                <!-- ... skipped lines ... -->
+
+
+                <div class="control-item">
+                    <label for="pitch-select">Pitch</label>
+                    <div class="select-wrapper">
+                        <select id="pitch-select">
+                            <option value="+0Hz">Normal</option>
+                            <option value="+10Hz">Higher (+10Hz)</option>
+                            <option value="-10Hz">Depper (-10Hz)</option>
+                            <option value="+20Hz">Super High (+20Hz)</option>
+                            <option value="-20Hz">Super Deep (-20Hz)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <label for="format-select">Format</label>
+                    <div class="select-wrapper">
+                        <select id="format-select">
+                            <option value="wav">WAV (Best Quality)</option>
+                            <option value="mp3">MP3 (Best Size)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="music-section">
+                <label>Background Music (Optional)</label>
+                <div class="file-upload-box">
+                    <input type="file" id="music-file" accept="audio/*">
+                </div>
+                <!-- Hidden Audio Player for Preview -->
+                <audio id="music-preview-player" class="hidden"></audio>
+
+                <div class="volume-control hidden" id="music-vol-container">
+                    <div class="label-row">
+                        <label for="music-vol">Music Volume: <span id="music-vol-val">10</span>%</label>
+                        <button id="preview-music-btn" class="small-btn">▶ Preview Music</button>
+                    </div>
+                    <input type="range" id="music-vol" min="1" max="100" value="10">
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">Adjust volume to hear
+                        how it mixes.</p>
+                </div>
+            </div>
+
+
+
+            <div class="action-buttons">
+                <button id="test-voice-btn" class="secondary-btn">
+                    ▶ Test Preview
+                </button>
+                <button id="generate-btn" class="primary-btn">
+                    <span class="btn-text">Generate Speech</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </div>
+
+            <div id="result-area" class="result-area hidden">
+                <div class="divider"></div>
+                <h3>Generated Audio</h3>
+                <audio id="audio-player" controls class="custom-audio"></audio>
+                <a id="download-link" href="#" download="speech.wav" class="download-link">Download Audio</a>
+            </div>
+
+
+        </div>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>Developed by <strong>DevMarketer Mahedi</strong></p>
+                <div class="social-links">
+                    <a href="https://github.com/ceo-devmarketer" target="_blank" class="social-icon github"
+                        title="GitHub">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/DEVMARKETER-MAHEDI" target="_blank"
+                        class="social-icon linkedin" title="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                            </path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                    <a href="https://www.fiverr.com/pro_devmarketer" target="_blank" class="social-icon fiverr"
+                        title="Fiverr">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.75rem; opacity: 0.5;">&copy; 2026 DEVMARKETER. All rights reserved.
+            </p>
+        </footer>
+    </main>
+
+
+    <script src="static/js/script.js"></script>
+</body>
+
+</html>
